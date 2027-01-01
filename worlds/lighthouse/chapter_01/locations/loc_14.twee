@@ -1,0 +1,4 @@
+:: Loc_14 {"audio_bgm":"surf","tts":{"rate":0.8}}
+<h2>14 · Тайный ход</h2>
+<p class="narration">В конце тоннеля кто-то зажигает фонарь. Это смотритель!</p>
+<<include "CoreNavigation">>

@@ -1,0 +1,58 @@
+:: StoryDisplayTitle
+<<print setup.chapterTitle>>
+
+:: StoryCaption
+<<if $route>>
+<section class="log">
+<<if $movesLeft != null>>Ходов: <<= $movesLeft>><br><</if>>
+<<if $time != null>>Время: <<= setup.clock($time)>><br><</if>>
+<<if $energy != null>>Энергия: <<= $energy>><br><</if>>
+<<if $sanity != null>>Рассудок: <<= $sanity>><br><</if>>
+<h3>Инвентарь</h3>
+<<for _item range $inventory>>
+<details><summary><<= _item>></summary><<= setup.items[_item]>></details>
+<</for>>
+<h3>Маршрут</h3><<= $route.join(" → ") || "—">>
+</section>
+<</if>>
+
+:: CoreStart
+<form id="begin">
+<<if setup.importCode>>
+<label>Код переноса из предыдущей главы (необязательно)
+<input type="text" autocomplete="off"></label>
+<</if>>
+<button type="submit">Начать</button>
+</form>
+<p id="error" role="alert"></p>
+<<if Save.browser.auto.size>>
+<<button "Продолжить">><<run Save.browser.auto.load(0).then(Engine.show)>><</button>>
+<</if>>
+
+:: PassageHeader
+<nav id="sound" aria-label="Звук">
+<button id="music">Музыка</button>
+<button id="voice">Озвучка</button>
+<button id="replay">Повторить</button>
+</nav>
+<<set _scene = setup.scenes[passage()]>>
+<<if _scene && _scene.image>><img class="scene" @src="setup.assets[_scene.image]" alt=""><</if>>
+
+:: Map
+<h2>Куда отправимся?</h2>
+<p>Найдите номер на карте. Раздвиньте пальцы, чтобы увеличить изображение.</p>
+<<include "CoreNavigation">>
+
+:: CoreNavigation
+<img class="map" @src="setup.assets.map" alt="Карта с номерами локаций">
+<form id="travel">
+<label for="number">Номер локации</label>
+<<if setup.exhausted()>>
+<input id="number" inputmode="numeric" disabled>
+<<else>>
+<input id="number" type="text" inputmode="numeric" autocomplete="off">
+<button type="submit">Перейти</button>
+<</if>>
+</form>
+<p id="error" role="alert"></p>
+<<if setup.exhausted()>><<button "Узнать финал" "Ending">><</button>><</if>>

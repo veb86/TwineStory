@@ -1,0 +1,4 @@
+:: Loc_4 {"tts":{"pitch":0.9}}
+<h2>4 · Риф</h2>
+<p class="narration">Чёрные камни медленно уходят под воду. За ними виден парус.</p>
+<<include "CoreNavigation">>

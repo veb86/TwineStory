@@ -1,0 +1,8 @@
+:: Loc_3 {"audio_bgm":"wind","tts":{"pitch":0.8}}
+<h2>3 · Башня</h2>
+<p class="narration">Дверь распухла от сырости.</p>
+<<if $solved.Loc_3>>Вы подняли сигнальный флаг.
+<<elseif $inventory.includes("Ключ")>>
+<<button "Открыть дверь">><<run setup.reward(null, { signal: true })>><</button>>
+<<else>>Понадобится ключ с причала.<</if>>
+<<include "CoreNavigation">>

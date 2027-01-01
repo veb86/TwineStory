@@ -1,0 +1,15 @@
+:: StoryTitle
+Новый остров
+
+:: StoryData
+{
+    "ifid": "03E9327D-71C4-4178-B047-3EDBEC65F9ED",
+    "format": "SugarCube",
+    "format-version": "2.37.3",
+    "start": "Start"
+}
+
+:: StoryInit
+<<set $maxMoves = 1>>
+<<set $allowRevisit = false>>
+<<set setup.items = {}>>

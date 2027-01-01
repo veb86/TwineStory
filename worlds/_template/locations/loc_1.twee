@@ -1,0 +1,4 @@
+:: Loc_1 {"tts":{"rate":0.9,"pitch":1}}
+<h2>1 · Берег</h2>
+<p class="narration">В конверте тлеет уголёк. Кто-то прислал вам немного тепла.</p>
+<<include "CoreNavigation">>

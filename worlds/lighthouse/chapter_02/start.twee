@@ -1,0 +1,15 @@
+:: Start
+<h1>Маяк · Северный берег</h1>
+<p>Соберите свет для нового маяка. Возвращаться в знакомые места можно бесплатно.</p>
+<<include "CoreStart">>
+
+:: Transfer [script]
+setup.importCode = code => {
+    const match = /^LH1-([KX])([LX])([SX])$/.exec(code);
+    if (!match || (match[3] === "S" && match[1] !== "K")) return null;
+    const items = [];
+    if (match[1] === "K") items.push("Ключ");
+    if (match[2] === "L") items.push("Линза");
+    const signal = match[3] === "S";
+    return { items, flags: { signal }, moves: signal ? 1 : 0 };
+};

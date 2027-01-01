@@ -1,0 +1,14 @@
+:: Loc_2 {"audio_bgm":"wind","tts":{"rate":1.1,"pitch":1.2}}
+<h2>2 · Архив</h2>
+<p class="narration">Страницы шуршат на ветру. На сейфе надпись «Год основания порта».</p>
+<<if $solved.Loc_2>>
+<p>В сейфе нашлась линза. На оправе выгравировано «Тайный ход — 14».</p>
+<<else>>
+<<textbox "_answer" "">>
+<<button "Ответить">>
+<<if _answer.trim() is "1894">><<run setup.reward("Линза", { clue: true }, { movesLeft: 1 })>>
+<<else>><<replace "#hint">>Код не подходит.<</replace>><</if>>
+<</button>>
+<p id="hint" role="status"></p>
+<</if>>
+<<include "CoreNavigation">>

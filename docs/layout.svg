@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 340" font-family="monospace" font-size="18" fill="#fff3d3">
+  <rect width="800" height="340" fill="#10272d"/>
+  <g fill="#183841" stroke="#57b5a4">
+    <rect x="18" y="20" width="380" height="65" rx="10"/>
+    <rect x="18" y="105" width="380" height="215" rx="10"/>
+    <rect x="460" y="86" width="320" height="66" rx="10"/>
+    <rect x="460" y="220" width="320" height="66" rx="10"/>
+    <path fill="none" stroke-width="3" d="M398 52H430V211H398M430 119H458m-10-10 10 10-10 10M620 152V218m-10-10 10 10 10-10"/>
+  </g>
+  <text x="36" y="47">engine/<tspan x="36" dy="24">core.twee, core.js, audio.js, CSS</tspan></text>
+  <text x="36" y="137">worlds/lighthouse/chapter_01/
+    <tspan x="56" dy="36">chapter_config.twee</tspan>
+    <tspan x="56" dy="30">start.twee</tspan>
+    <tspan x="56" dy="30">locations/loc_1.twee …</tspan>
+    <tspan x="56" dy="30">map.svg, pier.svg, *.wav</tspan>
+    <tspan x="56" dy="30">endings.twee</tspan>
+  </text>
+  <text x="620" y="126" text-anchor="middle">build.py + Tweego</text>
+  <text x="620" y="260" text-anchor="middle">dist/lighthouse_ch1.html</text>
+</svg>

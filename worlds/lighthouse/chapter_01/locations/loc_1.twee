@@ -1,0 +1,9 @@
+:: Loc_1 {"audio_bgm":"surf","tts":{"pitch":0.9,"rate":0.9},"image":"pier"}
+<h2>1 · Причал</h2>
+<p class="narration">Лодка стучит о сваи. На корме выбит год основания порта — 1894. В сетях блестит ключ.</p>
+<<if $solved.Loc_1>><p><<if $flags.rescued>>Ключ у вас. <</if>>Загляните в архив.</p>
+<<else>>
+<<button "Распутать сети">><<run setup.reward("Ключ", { rescued: true })>><</button>>
+<<button "Оставить ключ">><<run setup.reward(null)>><</button>>
+<</if>>
+<<include "CoreNavigation">>
