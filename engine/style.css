@@ -1,0 +1,29 @@
+html, body { background: #10272d; color: #f6edd8; }
+#ui-bar, #sound { background: #183841; }
+#ui-bar { border-color: #477070; }
+#story { margin-top: 0; }
+#passages { max-width: 42rem; }
+.passage { line-height: 1.6; }
+h1, h2, h3 { font-family: Georgia, serif; color: #ffd18b; line-height: 1.2; }
+#sound, #travel { display: flex; flex-wrap: wrap; gap: .45rem; align-items: end; }
+#sound { padding: .6rem 0; background: #10272d; }
+button, input, summary, #ui-bar button, #menu a {
+    min-height: 44px; min-width: 44px; box-sizing: border-box;
+}
+button, input[type=text], input:disabled { border-radius: .45rem; padding: .45rem .7rem; }
+button { background: #176763; border-color: #57b5a4; }
+button:hover, button:focus { background: #215957; border-color: #ffd18b; }
+button[aria-pressed=false] { text-decoration: line-through; opacity: .75; }
+input[type=text], input:disabled { display: block; width: 100%; min-width: 0; font-size: 1rem; }
+#travel label { width: 100%; }
+#travel input { flex: 1 1 8rem; }
+#begin input { margin: .5rem 0; }
+#error { color: #ffb895; }
+.map, .scene { display: block; width: 100%; border-radius: .8rem; margin: 1rem auto; }
+.map { touch-action: pan-x pan-y pinch-zoom; }
+summary { cursor: pointer; color: #ffd18b; }
+.log { text-align: left; padding: .5rem; }
+@media (max-width: 600px) {
+    #story { margin-right: .8rem; }
+    #sound button { font-size: .88rem; padding: .35rem; flex: 1; }
+}
