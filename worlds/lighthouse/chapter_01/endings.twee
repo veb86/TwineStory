@@ -1,0 +1,7 @@
+:: Ending
+<h2>Прилив</h2>
+<<if $flags.signal>>Корабль заметил ваш флаг.
+<<else>>Корабль скрылся в тумане.<</if>>
+<<if $route.includes("14")>> Смотритель плывёт с вами.<</if>>
+<p>Код переноса во вторую главу</p>
+<code><<= "LH1-" + ($flags.rescued ? "K" : "X") + ($flags.clue ? "L" : "X") + ($flags.signal ? "S" : "X")>></code>

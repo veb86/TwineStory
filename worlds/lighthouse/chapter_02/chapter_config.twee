@@ -1,0 +1,17 @@
+:: StoryTitle
+Маяк · Глава 2
+
+:: StoryData
+{
+    "ifid": "03E93272-71C4-4178-B047-3EDBEC65F9ED",
+    "format": "SugarCube",
+    "format-version": "2.37.3",
+    "start": "Start"
+}
+
+:: StoryInit
+<<set $maxMoves = 3>>
+<<set $allowRevisit = true>>
+<<set setup.items = {"Ключ":"Латунный ключ от маяка.","Линза":"Стекло с меткой Полярной звезды."}>>
+<<set $energy = 5, $energyCost = 1>>
+<<set $sanity = 6, $sanityCost = 1>>

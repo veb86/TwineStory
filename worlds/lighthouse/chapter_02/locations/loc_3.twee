@@ -1,0 +1,8 @@
+:: Loc_3 {"tts":{"rate":0.85}}
+<h2>3 · Новый маяк</h2>
+<p class="narration">В пустой раме дрожат искорки пыли.</p>
+<<if $flags.light>>Огонь горит.
+<<elseif $inventory.includes("Линза")>>
+<<button "Установить линзу">><<run setup.reward(null, { light: true })>><</button>>
+<<else>>Найдите линзу в мастерской.<</if>>
+<<include "CoreNavigation">>

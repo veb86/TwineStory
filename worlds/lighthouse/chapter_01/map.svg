@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 450">
+  <defs>
+    <pattern id="waves" width="80" height="48" patternUnits="userSpaceOnUse">
+      <path d="M15 25q10 8 20 0t20 0" stroke="#86c9c1" stroke-width="3" fill="none"/>
+    </pattern>
+  </defs>
+  <rect width="1000" height="450" fill="#367c83"/>
+  <rect width="1000" height="450" fill="url(#waves)"/>
+  <path fill="#edca8f" stroke="#ffedbf" stroke-width="14" d="M-20 120Q120 35 270 133T570 92Q786 5 895 144L795 269Q650 220 612 315T324 397L195 308L-20 340Z"/>
+  <path stroke="#976745" fill="none" stroke-dasharray="10 10" stroke-width="6" d="M177 262Q310 170 439 249T775 165"/>
+  <g fill="#193941" font-size="36" font-family="sans-serif" text-anchor="middle">
+    <circle cx="177" cy="262" r="43"/><circle cx="439" cy="249" r="43"/><circle cx="775" cy="165" r="43"/>
+    <text x="177" y="193">Причал</text><text x="439" y="340">Архив</text><text x="769" y="249">Башня</text>
+    <g fill="#fff3d3" font-size="54">
+      <text x="177" y="280">1</text><text x="439" y="267">2</text><text x="775" y="183">3</text>
+    </g>
+  </g>
+</svg>

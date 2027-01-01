@@ -1,0 +1,5 @@
+:: Loc_1 {"tts":{"rate":0.9}}
+<h2>1 · Паром</h2>
+<p class="narration">Гудок парома будит чаек.</p>
+<<if $flags.signal>>Капитан узнал ваш флаг и дал вам лишний ход.<</if>>
+<<include "CoreNavigation">>

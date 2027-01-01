@@ -1,0 +1,7 @@
+:: Loc_2 {"tts":{"pitch":1.1}}
+<h2>2 · Мастерская</h2>
+<p class="narration">Стеклодув поднимает щипцами лоскут горячего солнца.</p>
+<<if !$inventory.includes("Линза")>>
+<<button "Выдуть линзу">><<run setup.reward("Линза", {}, { energy: -1 })>><</button>>
+<<else>>Линза готова.<</if>>
+<<include "CoreNavigation">>
