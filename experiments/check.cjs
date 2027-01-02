@@ -28,13 +28,33 @@ async function check() {
     copy("worlds/lighthouse/chapter_01/surf.wav", fixture + "/voice_1.wav");
     const scene = file(fixture + "/locations/loc_1.twee");
     fs.writeFileSync(scene, fs.readFileSync(scene, "utf8").replace('"tts"', '"audio_voice":"voice_1","tts"'));
+    const games = file(fixture + "/games.json");
+    for (const name of ["../engine", "missing"]) {
+        fs.writeFileSync(games, JSON.stringify({ games: [name] }));
+        assert.throws(() => build("3\n"), /games.json/);
+    }
+    fs.mkdirSync(file("engine/games/test"));
+    fs.writeFileSync(file("engine/games/test/game.js"), "setup.testModule = true;");
+    fs.writeFileSync(file("engine/games/test/style.css"), ".test-module { color: red; }");
+    copy("worlds/lighthouse/chapter_01/surf.wav", "engine/games/test/ball.wav");
+    fs.writeFileSync(games, JSON.stringify({ games: ["shell-game", "test"] }));
     assert.match(build("0\nx\n1\n"), /Выберите номер/);
     build("2\n");
     build("3\n");
 
+    const html = name => fs.readFileSync(file("dist/" + name + ".html"), "utf8");
+    assert.doesNotMatch(html("lighthouse_ch2"), /shell-game|launchGame|testModule|test-module/);
+    assert.doesNotMatch(html("lighthouse_ch1"), /testModule|test-module|test\/ball/);
+    assert.match(html("test_ch1"), /test\/ball": "data:audio\/wav/);
+    assert.match(html("test_ch1"), /shell-game\/ball": "data:image\/svg/);
+    assert.match(html("test_ch1"), /testModule/);
+    assert.match(html("test_ch1"), /test-module/);
+
     const browser = await playwright[process.argv[2] || "chromium"].launch();
     try {
-        const context = await browser.newContext({ offline: true, hasTouch: true,
+        const context = await browser.newContext({
+            ...(browser.browserType().name() === "chromium" ? playwright.devices["Pixel 5"] : {}),
+            offline: true, hasTouch: true,
             isMobile: browser.browserType().name() !== "firefox", viewport: { width: 375, height: 810 } });
         const errors = [];
         context.on("page", page => page.on("pageerror", error => errors.push(error.message)));
@@ -84,7 +104,9 @@ async function check() {
             for (let d = 35; d <= 105; d += 10) await pinch("touchMove", d);
             await pinch("touchEnd", 0);
             await page.waitForFunction(() => visualViewport.scale > 1);
-            await client.send("Emulation.resetPageScaleFactor");
+            // A pinch can keep changing the visual viewport after touchEnd.
+            await open("lighthouse_ch1");
+            await click("Начать");
         }
         for (const invalid of ["   ", "1x", "999"]) {
             await go(invalid);
@@ -122,6 +144,47 @@ async function check() {
         await go("14");
         assert.equal(await page.evaluate(() => tracks.length), 2);
         assert.match(await caption(), /1 → 3 → 2 → 14/);
+        const launch = page.getByRole("button", { name: "Сыграть со смотрителем" });
+        const shuffle = page.getByRole("button", { name: "Перемешать" });
+        const returnButton = page.getByRole("button", { name: "Вернуться" });
+        const initial = await caption();
+        await page.evaluate(() => {
+            window.results = [];
+            const setup = SugarCube.setup;
+            const launchGame = setup.launchGame;
+            setup.launchGame = (name, options, callback) => launchGame(name, options, result => {
+                results.push([result.status, result.success]);
+                callback(result);
+            });
+        });
+        await launch.tap();
+        assert.ok(await page.evaluate(() => document.querySelector(".cups img").naturalWidth > 0
+            && document.querySelector("dialog").scrollWidth <= innerWidth));
+        await shuffle.tap();
+        await click("Выйти из игры");
+        assert.equal(await caption(), initial);
+        await launch.click();
+        await page.keyboard.press("Escape");
+        await launch.press("Enter");
+        await shuffle.press("Enter");
+        await page.locator(".cups button:enabled:not(:has(img))").first().press("Enter");
+        await returnButton.press("Enter");
+        assert.equal(await caption(), initial);
+        await launch.tap();
+        await shuffle.tap();
+        await page.locator(".cups button:enabled:has(img)").tap();
+        await returnButton.tap();
+        assert.match(await caption(), /Жемчужина/);
+        assert.equal(await launch.count(), 0);
+        assert.deepEqual(await page.evaluate(() => results), [
+            ["interrupted", false], ["interrupted", false], ["completed", false], ["completed", true]
+        ]);
+        const won = await caption();
+        await open("lighthouse_ch1");
+        await click("Продолжить");
+        await page.waitForSelector("button[data-passage=Ending]");
+        assert.equal(await caption(), won);
+        assert.equal(await page.locator(".shell-game").count(), 0);
         await page.click("button[data-passage=Ending]");
         const code = await page.textContent(".passage code");
         assert.equal(code, "LH1-KLS");
