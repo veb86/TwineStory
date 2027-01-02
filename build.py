@@ -45,7 +45,7 @@ def discover():
     return chapters
 
 
-def game_sources(folder, assets):
+def game_sources(folder, assets, stage):
     config = folder / "games.json"
     if not config.exists():
         return []
@@ -62,13 +62,15 @@ def game_sources(folder, assets):
         for required in ("game.js", "style.css"):
             if not (module / required).is_file():
                 raise ValueError(f"{config}: нет файла {module / required}")
-        for path in sorted(module.rglob("*")):
+        for index, path in enumerate(sorted(module.rglob("*"))):
             if not path.is_file():
                 continue
             if path.suffix.lower() in MEDIA:
                 add_asset(assets, path, f"{name}/{path.stem}")
             elif path.suffix.lower() in (".js", ".css", ".twee"):
-                sources.append(path)
+                # Tweego uses the basename as the passage name, even across directories.
+                target = stage / f"game-{name}-{index}{path.suffix}"
+                target.write_bytes(path.read_bytes())
     return sources
 
 
@@ -119,7 +121,7 @@ def compile_chapter(name, folder, uid):
                 if key in meta and meta[key] not in assets:
                     raise ValueError(f"{scene}: нет ресурса {meta[key]}")
         sources = [p for p in sorted((ROOT / "engine").iterdir()) if p.name != "games"]
-        sources.extend(game_sources(folder, assets))
+        sources.extend(game_sources(folder, assets, stage))
         payload = json.dumps(dict(assets=assets, scenes=scenes, chapterTitle=title)).replace("<", r"\u003c")
         (stage / "resources.js").write_text(f"Object.assign(setup, {payload});\n", encoding="utf-8")
         out = ROOT / "dist" / (name + ".html")
