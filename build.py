@@ -45,6 +45,42 @@ def discover():
     return chapters
 
 
+def game_sources(folder, assets, stage):
+    config = folder / "games.json"
+    if not config.exists():
+        return []
+    data = json.loads(config.read_text(encoding="utf-8-sig"))
+    names = data.get("games") if isinstance(data, dict) else None
+    if not isinstance(names, list) or not all(
+        isinstance(name, str) and re.fullmatch(r"[a-z0-9_-]+", name) for name in names
+    ):
+        raise ValueError(f"{config}: нужен список games с именами игр")
+    root = ROOT / "engine" / "games"
+    sources = [root / "launch.js"] if names else []
+    for name in dict.fromkeys(names):
+        module = root / name
+        for required in ("game.js", "style.css"):
+            if not (module / required).is_file():
+                raise ValueError(f"{config}: нет файла {module / required}")
+        for index, path in enumerate(sorted(module.rglob("*"))):
+            if not path.is_file():
+                continue
+            if path.suffix.lower() in MEDIA:
+                add_asset(assets, path, f"{name}/{path.stem}")
+            elif path.suffix.lower() in (".js", ".css", ".twee"):
+                # Tweego uses the basename as the passage name, even across directories.
+                target = stage / f"game-{name}-{index}{path.suffix}"
+                target.write_bytes(path.read_bytes())
+    return sources
+
+
+def add_asset(assets, path, key):
+    if key in assets:
+        raise ValueError(f"Повтор имени ресурса: {path}")
+    encoded = base64.b64encode(path.read_bytes()).decode()
+    assets[key] = f"data:{MEDIA[path.suffix.lower()]};base64,{encoded}"
+
+
 def compile_chapter(name, folder, uid):
     assets = {}
     scenes = {}
@@ -56,10 +92,7 @@ def compile_chapter(name, folder, uid):
             if not path.is_file():
                 continue
             if ext in MEDIA:
-                if path.stem in assets:
-                    raise ValueError(f"Повтор имени ресурса: {path}")
-                encoded = base64.b64encode(path.read_bytes()).decode()
-                assets[path.stem] = f"data:{MEDIA[ext]};base64,{encoded}"
+                add_asset(assets, path, path.stem)
             elif ext in (".twee", ".css", ".js"):
                 source = path.read_text(encoding="utf-8-sig")
                 if path.name == "chapter_config.twee":
@@ -87,12 +120,14 @@ def compile_chapter(name, folder, uid):
             for key in ("audio_bgm", "audio_voice", "image"):
                 if key in meta and meta[key] not in assets:
                     raise ValueError(f"{scene}: нет ресурса {meta[key]}")
+        sources = [p for p in sorted((ROOT / "engine").iterdir()) if p.name != "games"]
+        sources.extend(game_sources(folder, assets, stage))
         payload = json.dumps(dict(assets=assets, scenes=scenes, chapterTitle=title)).replace("<", r"\u003c")
         (stage / "resources.js").write_text(f"Object.assign(setup, {payload});\n", encoding="utf-8")
         out = ROOT / "dist" / (name + ".html")
         out.parent.mkdir(exist_ok=True)
         subprocess.run([TWEEGO, "-f", "sugarcube-2", "-o", str(out),
-                        str(ROOT / "engine"), str(stage)], check=True)
+                        *map(str, sources), str(stage)], check=True)
         print(out)
 
 

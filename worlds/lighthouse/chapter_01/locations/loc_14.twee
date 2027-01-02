@@ -1,4 +1,13 @@
 :: Loc_14 {"audio_bgm":"surf","tts":{"rate":0.8}}
 <h2>14 · Тайный ход</h2>
 <p class="narration">В конце тоннеля кто-то зажигает фонарь. Это смотритель!</p>
+<<if $solved.Loc_14>>
+<p>Смотритель подарил вам жемчужину.</p>
+<<else>>
+<<button "Сыграть со смотрителем">>
+<<run setup.launchGame("shell-game", { swaps: 3 }, result => {
+    if (result.success) setup.reward("Жемчужина");
+})>>
+<</button>>
+<</if>>
 <<include "CoreNavigation">>

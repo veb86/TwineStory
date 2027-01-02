@@ -1,0 +1,38 @@
+dialog.shell-game {
+    width: min(26rem, 82vw);
+    padding: 1rem;
+    text-align: center;
+    background: #12343c;
+    color: #fff2d7;
+    border: 2px solid #dfb56b;
+    border-radius: 1rem;
+}
+.shell-game::backdrop { background: #051619cc; }
+.shell-game h2 { margin: .4rem 0; }
+.shell-game > button { margin-top: .75rem; }
+.shell-game .cups { display: flex; padding: 3rem 0 2.5rem; }
+.shell-game .cups button {
+    flex: 1;
+    position: relative;
+    height: clamp(4rem, 21vw, 7rem);
+    border: none;
+    background: transparent;
+    opacity: 1;
+}
+.shell-game .cups button:enabled:is(:hover, :focus) { outline: 2px solid #ffd18b; }
+.shell-game .cups img {
+    position: absolute;
+    width: 32%;
+    left: 34%;
+    bottom: 4%;
+}
+.shell-game .cups button::after {
+    content: "";
+    position: absolute;
+    inset: 0 8%;
+    clip-path: polygon(17% 0, 83% 0, 97% 92%, 100% 92%, 100% 100%, 0 100%, 0 92%, 3% 92%);
+    background: linear-gradient(#0000 72%, #ffd58c 72% 80%, #0000 80%),
+                linear-gradient(100deg, #813932, #fc9370 35%, #ce5645 65%, #792e30);
+    transition: transform .35s;
+}
+.shell-game .cups .lifted::after { transform: translateY(-48%); }
