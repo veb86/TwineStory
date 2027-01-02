@@ -1,6 +1,7 @@
 setup.games = Object.create(null);
 
 setup.launchGame = function (name, options, onResult) {
+    if (!setup.games[name]) throw new Error("Игра не подключена: " + name);
     const dialog = document.createElement("dialog");
     dialog.setAttribute("aria-label", "Мини-игра");
     const board = document.createElement("div");

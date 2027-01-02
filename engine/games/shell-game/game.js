@@ -34,14 +34,15 @@ setup.games["shell-game"] = async function (board, { swaps = 3 }, done) {
         const b = (a + 1 + random(2)) % 3;
         const duration = 650;
         const distance = (b - a) * 100;
-        for (const [cup, x, y] of [[cups[a], distance, -30], [cups[b], -distance, 30]]) {
-            cup.animate([
-                { transform: "translate(0)" },
-                { transform: `translate(${x / 2}%, ${y}%)` },
-                { transform: `translateX(${x}%)` }
-            ], { duration, easing: "ease-in-out" });
-        }
-        await wait(duration);
+        const slide = (cup, x, y) => cup.animate([
+            { transform: "translate(0)" },
+            { transform: `translate(${x / 2}%, ${y}%)` },
+            { transform: `translateX(${x}%)` }
+        ], { duration, easing: "ease-in-out", fill: "forwards" });
+        const pair = [slide(cups[a], distance, -30), slide(cups[b], -distance, 30)];
+        await Promise.allSettled(pair.map(animation => animation.finished));
+        if (!board.isConnected) return;
+        pair.forEach(animation => animation.cancel());
         [cups[a], cups[b]] = [cups[b], cups[a]];
         row.replaceChildren(...cups);
         await wait(150);
